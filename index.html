@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sorteio — Painel · Açaí e Cia Antares</title>
+<style>
+:root{--p:#5b2a91;--pd:#2b1048;--bg:#fff8f3;--card:#fff;--bd:#e5d9f2;--soft:#f3ebfb;--mut:#6b5a80;--ok:#22a55a;--err:#b0214f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--pd);-webkit-text-size-adjust:100%}
+.wrap{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 4rem}
+h1{font-size:1.5rem;margin:.25rem 0 .15rem;letter-spacing:-.02em}
+.sub{margin:0 0 1.25rem;color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:1.25rem;padding:1.1rem;margin-bottom:1rem}
+.card h2{font-size:1rem;margin:0 0 .6rem;display:flex;align-items:center;gap:.5rem}
+.n{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--p);color:#fff;font-size:.8rem}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:.3rem}
+input[type=text],textarea{width:100%;border:1.5px solid var(--bd);border-radius:.8rem;padding:.65rem .8rem;font:inherit;font-size:.95rem;background:#fff;color:inherit}
+textarea{min-height:7rem;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+pre{margin:.5rem 0 0;padding:.7rem .8rem;border-radius:.8rem;background:var(--soft);font-size:.78rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:.7rem 1.2rem;background:var(--p);color:#fff;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.o{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.btn.sm{padding:.4rem .8rem;font-size:.8rem}
+.btn.big{width:100%;padding:1rem;font-size:1.1rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.help{font-size:.8rem;color:var(--mut);margin:.5rem 0 0;line-height:1.45}
+.chk{display:flex;align-items:center;gap:.5rem;font-size:.85rem;margin-top:.7rem}
+.chk input{width:1.1rem;height:1.1rem;accent-color:var(--p)}
+ul.l{list-style:none;margin:.7rem 0 0;padding:0;max-height:22rem;overflow:auto;border:1px solid var(--bd);border-radius:.9rem}
+ul.l li{display:flex;align-items:center;gap:.6rem;padding:.55rem .8rem;border-bottom:1px solid var(--bd);font-size:.9rem}
+ul.l li:last-child{border-bottom:0}
+ul.l .i{flex:none;width:1.8rem;color:var(--mut);font-size:.75rem}
+ul.l .t{flex:1;min-width:0}
+ul.l .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ul.l .t span{font-size:.78rem;color:var(--mut)}
+ul.l li.w{background:#e8f7ee}
+.x{flex:none;border:0;background:none;color:var(--err);font-size:1.2rem;cursor:pointer;padding:.2rem .45rem;border-radius:.5rem}
+.x:hover{background:#ffe0e8}
+.count{font-weight:800;color:var(--p)}
+.stage{margin-top:.9rem;border-radius:1.25rem;background:linear-gradient(135deg,#4a1a7a,#5b2a91);color:#fff;text-align:center;padding:1.6rem 1rem;min-height:9.5rem;display:grid;place-content:center;gap:.35rem}
+.stage small{opacity:.75;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;font-weight:700}
+.stage .nm{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;word-break:break-word}
+.stage .ph{font-size:1rem;opacity:.9}
+.stage.go .nm{opacity:.85}
+.stage.win{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.hist{margin:.5rem 0 0;padding-left:1.1rem;font-size:.88rem}
+.hist li{margin:.2rem 0}
+.empty{color:var(--mut);font-size:.88rem;margin:.6rem 0 0}
+.live-sw{display:flex;align-items:center;gap:.55rem;margin:0 0 1rem;padding:.7rem .9rem;border-radius:1rem;background:#fff;border:1px solid var(--bd);font-size:.88rem;font-weight:700;cursor:pointer}
+.live-sw input{width:1.15rem;height:1.15rem;accent-color:var(--ok)}
+.live-note{display:none;margin:-.4rem 0 1rem;font-size:.8rem;color:#14683a;font-weight:600}
+.live .live-note{display:block}
+.live:not(.nodata) .setup,.live .listonly{display:none}
+.live .stage{min-height:15rem;padding:2.2rem 1rem}
+.live .stage .nm{font-size:2.6rem}
+.live .stage .ph{font-size:1.25rem}
+.msg{color:var(--err);font-size:.85rem;margin:.5rem 0 0;min-height:1.1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎟️ Sorteio · Painel</h1>
+  <p class="sub">Açaí e Cia Antares. Esta página é só sua: nada daqui é enviado para a internet.</p>
+  <label class="live-sw"><input type="checkbox" id="live"> 📺 Modo live (esconde os dados dos clientes)</label>
+  <p class="live-note">Modo live ligado: lista escondida e ganhador mostrado só com nome parcial e telefone mascarado.</p>
+
+  <section class="card setup">
+    <h2><span class="n">1</span> Buscar os pedidos no Supabase</h2>
+    <label for="tab">Nome da tabela de pedidos</label>
+    <input id="tab" type="text" value="pedidos" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <pre id="sql"></pre>
+    <div class="row" style="margin-top:.6rem"><button class="btn o sm" id="copySql" type="button">Copiar SQL</button></div>
+    <p class="help">No Supabase, abra o <b>SQL Editor</b>, cole o comando e rode. Depois exporte o resultado em <b>CSV</b> (ou copie as linhas). O comando procura o texto do sorteio em todas as colunas da tabela.</p>
+  </section>
+
+  <section class="card setup">
+    <h2><span class="n">2</span> Colar ou enviar o resultado</h2>
+    <label for="raw">Cole aqui o texto exportado</label>
+    <textarea id="raw" placeholder="Cole o CSV ou as linhas que contêm “🎟️ SORTEIO: Nome — Telefone”" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:.6rem">
+      <button class="btn" id="load" type="button">Carregar participantes</button>
+      <label class="btn o" style="margin:0;cursor:pointer">Enviar arquivo CSV<input id="file" type="file" accept=".csv,.txt,.json,text/*" hidden></label>
+    </div>
+    <p class="msg" id="msg" role="alert"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span> Participantes · <span class="count" id="cnt">0</span></h2>
+    <div class="listonly">
+    <label class="chk" style="margin-top:0"><input type="checkbox" id="uniq"> Contar cada telefone só uma vez</label>
+    <p class="help">Cada pedido vale 1 participação, então por padrão quem fez 2 pedidos aparece 2 vezes. Toque no × para tirar um pedido cancelado ou não pago.</p>
+    <ul class="l" id="list" hidden></ul>
+    <p class="empty" id="empty">Nenhum participante carregado ainda.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span> Sortear</h2>
+    <label class="chk" style="margin-top:0"><input type="checkbox" id="norep" checked> Não repetir quem já ganhou</label>
+    <div class="stage" id="stage"><small>Ganhador</small><div class="nm">—</div></div>
+    <div class="row" style="margin-top:.8rem">
+      <button class="btn big" id="draw" type="button" disabled>🎉 Sortear</button>
+    </div>
+    <div class="row" style="margin-top:.6rem">
+      <button class="btn o sm" id="reveal" type="button" hidden>🔓 Revelar contato (só depois da live)</button>
+      <a class="btn o sm" id="wa" href="#" target="_blank" rel="noreferrer" hidden style="text-decoration:none;display:inline-block">Chamar no WhatsApp</a>
+    </div>
+    <ol class="hist" id="hist" hidden></ol>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var KEY="sorteio_admin_v1";
+var S={raw:"",removed:{},winners:[],live:true};var last=null,revealed=false;
+var entries=[];
+
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&typeof j==="object"){S.raw=String(j.raw||"");S.removed=j.removed||{};S.winners=Array.isArray(j.winners)?j.winners:[];S.live=j.live!==false}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dg(x){return String(x||"").replace(/\D/g,"")}
+function fmt(t){var d=dg(t);if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);if(d.length===11)return"("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);if(d.length===10)return"("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);return String(t).trim()}
+function mName(n){var p=String(n).trim().split(/\s+/);return p.length>1?p[0]+" "+p[p.length-1].charAt(0).toUpperCase()+".":p[0]}
+function mTel(t){var d=dg(t);if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);return"("+d.slice(0,2)+") "+(d.length===11?d.charAt(2):"")+"\u2022\u2022\u2022\u2022-"+d.slice(-4)}
+function showWin(){if(!last)return;var st=$("#stage"),full=!S.live||revealed;
+  st.className="stage win";st.innerHTML="<small>\ud83c\udfc6 Ganhador</small><div class=\"nm\"></div><div class=\"ph\"></div>";
+  st.querySelector(".nm").textContent=full?last.nome:mName(last.nome);
+  st.querySelector(".ph").textContent=full?fmt(last.tel):mTel(last.tel);
+  $("#reveal").hidden=full;
+  var a=$("#wa");a.hidden=!full;
+  if(full){var d=dg(last.tel);if(d.length<=11)d="55"+d;a.href="https://wa.me/"+d+"?text="+encodeURIComponent("Parab\u00e9ns, "+last.nome.split(" ")[0]+"! \ud83c\udf89 Voc\u00ea ganhou o sorteio da A\u00e7a\u00ed e Cia Antares!")}}
+function rnd(n){var a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n,v;do{crypto.getRandomValues(a);v=a[0]}while(v>=lim);return v%n}
+
+function parse(text){
+  var t=String(text||"").replace(/\\u2014/gi,"\u2014").replace(/\\u2013/gi,"\u2013");
+  var re=/SORTEIO:\s*([^\n\r"|]+?)\s*[\u2014\u2013-]\s*([0-9()+\-\s]{8,22}?)(?=\s*(?:\||"|,|\n|\r|\\n|$))/g,m,out=[];
+  while((m=re.exec(t))){
+    var nome=m[1].replace(/\s+/g," ").trim(),tel=m[2].trim();
+    if(nome&&dg(tel).length>=10)out.push({id:out.length,nome:nome,tel:tel})
+  }
+  return out
+}
+
+function visible(){
+  var list=entries.filter(function(e){return !S.removed[e.id]});
+  if($("#uniq").checked){var seen={};list=list.filter(function(e){var k=dg(e.tel).slice(-11);if(seen[k])return false;seen[k]=1;return true})}
+  return list
+}
+function isWinner(e){return S.winners.some(function(w){return dg(w.tel).slice(-11)===dg(e.tel).slice(-11)&&w.nome===e.nome})}
+
+function render(){
+  document.body.classList.toggle("live",!!S.live);document.body.classList.toggle("nodata",!entries.length);$("#live").checked=!!S.live;
+  var v=visible(),ul=$("#list");
+  $("#cnt").textContent=v.length;
+  ul.innerHTML="";
+  v.forEach(function(e,i){
+    var li=document.createElement("li");if(isWinner(e))li.className="w";
+    var a=document.createElement("span");a.className="i";a.textContent="#"+(i+1);
+    var t=document.createElement("div");t.className="t";
+    var b=document.createElement("b");b.textContent=e.nome+(isWinner(e)?" 🏆":"");
+    var s=document.createElement("span");s.textContent=fmt(e.tel);
+    t.appendChild(b);t.appendChild(s);
+    var x=document.createElement("button");x.type="button";x.className="x";x.setAttribute("aria-label","Remover "+e.nome);x.textContent="×";
+    x.onclick=function(){S.removed[e.id]=1;save();render()};
+    li.appendChild(a);li.appendChild(t);li.appendChild(x);ul.appendChild(li)
+  });
+  ul.hidden=!v.length;$("#empty").hidden=!!v.length;
+  var pool=pickPool();
+  $("#draw").disabled=!pool.length;
+  renderHist()
+}
+function pickPool(){var v=visible();return $("#norep").checked?v.filter(function(e){return !isWinner(e)}):v}
+function renderHist(){
+  var h=$("#hist");h.innerHTML="";
+  S.winners.forEach(function(w){var li=document.createElement("li");li.textContent=S.live?mName(w.nome)+" · "+mTel(w.tel):w.nome+" · "+fmt(w.tel);h.appendChild(li)});
+  h.hidden=!S.winners.length
+}
+
+function loadText(text){
+  S.raw=text;S.removed={};entries=parse(text);save();
+  var m=$("#msg");
+  if(!entries.length){m.textContent="Não encontrei nenhuma linha “SORTEIO: Nome — Telefone” nesse texto. Confira se rodou o SQL e se colou o resultado inteiro.";}
+  else m.textContent="";
+  render()
+}
+
+function sql(){
+  var t=($("#tab").value||"pedidos").trim().replace(/[^\w.]/g,"")||"pedidos";
+  $("#sql").textContent="select *\nfrom "+t+"\nwhere "+t+"::text ilike '%SORTEIO%';"
+}
+
+$("#tab").addEventListener("input",sql);
+$("#copySql").onclick=function(){var b=this,t=$("#sql").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copiado ✓";setTimeout(function(){b.textContent="Copiar SQL"},1500)}).catch(function(){var r=document.createRange();r.selectNodeContents($("#sql"));var s=getSelection();s.removeAllRanges();s.addRange(r)})};
+$("#load").onclick=function(){loadText($("#raw").value)};
+$("#file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$("#raw").value=String(r.result||"");loadText(String(r.result||""))};r.readAsText(f)});
+$("#uniq").addEventListener("change",render);
+$("#live").addEventListener("change",function(){S.live=this.checked;revealed=false;save();showWin();render()});
+$("#reveal").onclick=function(){revealed=true;showWin()};
+$("#norep").addEventListener("change",render);
+
+var busy=false;
+$("#draw").onclick=function(){
+  if(busy)return;
+  var pool=pickPool();if(!pool.length)return;
+  busy=true;revealed=false;last=null;$("#draw").disabled=true;$("#wa").hidden=true;$("#reveal").hidden=true;
+  var st=$("#stage"),nm=st.querySelector(".nm");
+  st.className="stage go";st.innerHTML="<small>Sorteando…</small><div class=\"nm\"></div><div class=\"ph\"></div>";
+  nm=st.querySelector(".nm");
+  var win=pool[rnd(pool.length)],steps=26,i=0;
+  (function tick(){
+    var e=i<steps?pool[rnd(pool.length)]:win;
+    nm.textContent=S.live?mName(e.nome):e.nome;
+    if(i<steps){i++;setTimeout(tick,60+i*i*0.9)}
+    else{
+      S.winners.push({nome:win.nome,tel:win.tel});save();last=win;showWin();
+      busy=false;render()
+    }
+  })()
+};
+
+load();sql();
+if(S.raw){$("#raw").value=S.raw;entries=parse(S.raw)}
+render();
+})();
+</script>
+</body>
+</html>
