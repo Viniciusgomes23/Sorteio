@@ -72,7 +72,7 @@ ul.l li.w{background:#e8f7ee}
   <section class="card setup">
     <h2><span class="n">1</span> Buscar os pedidos no Supabase</h2>
     <label for="tab">Nome da tabela de pedidos</label>
-    <input id="tab" type="text" value="pedidos" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <input id="tab" type="text" value="pedidos_online" autocomplete="off" autocapitalize="off" spellcheck="false">
     <pre id="sql"></pre>
     <div class="row" style="margin-top:.6rem"><button class="btn o sm" id="copySql" type="button">Copiar SQL</button></div>
     <p class="help">No Supabase, abra o <b>SQL Editor</b>, cole o comando e rode. Depois exporte o resultado em <b>CSV</b> (ou copie as linhas). O comando procura o texto do sorteio em todas as colunas da tabela.</p>
@@ -111,6 +111,7 @@ ul.l li.w{background:#e8f7ee}
       <a class="btn o sm" id="wa" href="#" target="_blank" rel="noreferrer" hidden style="text-decoration:none;display:inline-block">Chamar no WhatsApp</a>
     </div>
     <ol class="hist" id="hist" hidden></ol>
+    <div class="row" style="margin-top:.6rem"><button class="btn o sm" id="clrw" type="button" hidden>Limpar histórico de ganhadores</button></div>
   </section>
 </div>
 
@@ -180,6 +181,7 @@ function renderHist(){
   var h=$("#hist");h.innerHTML="";
   S.winners.forEach(function(w){var li=document.createElement("li");li.textContent=S.live?mName(w.nome)+" · "+mTel(w.tel):w.nome+" · "+fmt(w.tel);h.appendChild(li)});
   h.hidden=!S.winners.length
+  $("#clrw").hidden=!S.winners.length
 }
 
 function loadText(text){
@@ -191,7 +193,7 @@ function loadText(text){
 }
 
 function sql(){
-  var t=($("#tab").value||"pedidos").trim().replace(/[^\w.]/g,"")||"pedidos";
+  var t=($("#tab").value||"pedidos_online").trim().replace(/[^\w.]/g,"")||"pedidos_online";
   $("#sql").textContent="select *\nfrom "+t+"\nwhere "+t+"::text ilike '%SORTEIO%';"
 }
 
@@ -201,6 +203,7 @@ $("#load").onclick=function(){loadText($("#raw").value)};
 $("#file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$("#raw").value=String(r.result||"");loadText(String(r.result||""))};r.readAsText(f)});
 $("#uniq").addEventListener("change",render);
 $("#live").addEventListener("change",function(){S.live=this.checked;revealed=false;save();showWin();render()});
+$("#clrw").onclick=function(){S.winners=[];last=null;revealed=false;save();var st=$("#stage");st.className="stage";st.innerHTML="<small>Ganhador</small><div class=\"nm\">\u2014</div>";$("#wa").hidden=true;$("#reveal").hidden=true;render()};
 $("#reveal").onclick=function(){revealed=true;showWin()};
 $("#norep").addEventListener("change",render);
 
