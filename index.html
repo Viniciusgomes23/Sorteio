@@ -105,6 +105,8 @@ ul.l .t span{font-size:.78rem;color:var(--mu)}ul.l li.w{background:#fff3c4}
     <p class="msg" id="msg" role="alert"></p>
   </section>
 
+  <div class="row" style="justify-content:center;margin-bottom:.8rem"><button class="btn sm" id="tc" type="button">Clientes</button><button class="btn o sm" id="ts" type="button">Seguidores</button></div>
+
   <section class="ticket" id="stg">
     <div class="stub"><img class="lg2" id="lg2" alt="Açaí e Cia Antares"></div>
     <div class="main">
@@ -138,6 +140,7 @@ ul.l .t span{font-size:.78rem;color:var(--mu)}ul.l li.w{background:#fff3c4}
 <script>
 (function(){
 "use strict";
+var IG=["patriciasoaresrio", "deyvidmarciel", "rafinha_ranielly", "mih6llys", "pedroo_rafael2005", "carolina_melo033", "vitor_arauj0f", "rhdococo", "lucasguizelinioficial", "nettoo.6236553", "erivaldo_vicente30", "will.alves81", "just_big_manno", "mailsondacon", "cestaeciacontemporanea", "felippemx", "severina5279", "juliceporto", "pamela.pink", "pr.leonardojose", "gir234568", "marcos_sillva03", "thuaneirisofc", "martins_franciele_", "srjailsonduarte", "_osnc._", "lucasvenicius07", "cryslanferrei", "eudsonlucio", "dailymoana2026", "shey.laat", "barbosa_silva_22___", "carlosedavio", "gilsilva8247", "carollaynemayaralimadasilv", "jany3524", "edilmajosefa0087", "josea14b", "lara953571", "letycia82_", "jv.ofcvick", "vanir646", "girlene_ninha_", "alexandrepereira9214", "alienacai2026", "jacilene.docarmo", "valmiraaalmeida44", "wamersonpereirad", "thaispereirada926", "menr.d.1570", "anapaulaxagathasophia", "pallomaal_", "anapaulahenrique102897", "rosaneolivveira", "jairomiguel808", "ra_rafaela130", "filhojoseferreirabispo", "rodolfo95500", "andre.cavalcante.5220", "rlk.pedro.silv", "thyagmirands", "yr.11lk", "zeh_paulo_sampaio_rocha", "bellawanderlei", "nunes_aryana", "rogerio_fretes_82", "chacararaiodesoldeantares", "isidoroedsondasilva", "isisdayanegomes", "rodolfo233564", "juliana.631", "_deusnosuniu", "imgmaceio", "nunes.aryana", "rayanealveslp", "theeefgqw", "flam.el244", "severomovesplanejados.50", "irma_eda1957", "jhon27ld", "manuelsantos26022", "fabiomenezes_mcz", "gilmar.c.j", "colegiosantaterezadasrosas", "__erivaldo_martins__", "ariclenes377", "fagner9524", "adrianomartins_al", "eduardo_davi90", "lucianasoares441", "roberta_082m", "vittoryofilho", "sant_sxp12", "erimeidewingert", "gina_limaesilva", "tanizianascismento", "henriquetosado", "gustogama01", "angela818979", "vzluizz", "nanynhacso", "yurianjoazul", "miguelzinho2110", "eng.mec.jamersonamorim", "santtos_c_a", "1mu3ller5", "4ugusto10oficial", "silvanalopes09", "fiama.gomess", "janne.652", "henriquegomesogan", "gricelydsoares", "ale.sandrafigueredo", "pedrofausto_", "epifanio553", "atosoliveiraf", "jefferson_nanet", "andreiaramos425", "rodo0lfoo0", "marcelo.0liveira", "moacirgustavo.7", "rebecagduailibe", "araujorosimeyre", "inaldomoreiragomes", "leticiaoliv___0", "paulinhasannttos1987", "_m4rh1_", "kaka_.zk", "chelle020493", "edilson.souzajr", "jadielalvesdos_santos", "raquelguimaraesamorim", "silva.luizcarlosoliveira", "alexandrelobof", "rosearaujo2805", "dessativado123456789", "ibbarbosa08", "jaimilson_alves", "emerson.calheiros.01", "edsongaleguinhoal", "eudinedjamorim", "thaymdz26_th_", "silvahevertongomesda", "sep_alefalves", "simonegomes8078", "keilacavalcante22", "dojo.shogun", "elielsilvaolivei", "andre_239510", "jeanelaurindoofc", "arthu_sntz", "miih.flor", "silvaaaaa_00120", "dioggols.93", "robert07_04", "luuahhsoares", "n7.gomes", "pedro.simplicio.39545", "josinete69757", "wluizrocha", "jessicasilva8615", "djenalmoreira", "leogenesnascimento", "michelinececilia", "danieltbarbosa", "elexandrofernando", "leticia_gomes02", "santosisrael60", "gilvanvieirabelo", "wergtongome", "wendygomeess_", "silviagomes2457", "silvanagomessamorim", "vasconcelos.amorim"].map(function(u){return{id:"ig:"+u,nome:"@"+u,tel:"",status:""}}),mode="c";
 var $=function(s){return document.querySelector(s)},KEY="sorteio_admin_v1";
 var S={removed:{},winners:[],live:true},entries=[],busy=false,last=null,revealed=false,PW="",timer=null,authed=false;
 var API={url:"https://rugrphxynugfutmsvswg.supabase.co",key:"sb_publishable_JDbYPPZD1_zgKDrJ-PwFlQ_mv1A6pDo"};
@@ -160,8 +163,8 @@ function go(){if(raf)return;(function f(){cx.clearRect(0,0,cv.width,cv.height);p
 
 /* lista */
 function visible(){
-  var l=entries.filter(function(e){return !S.removed[e.id]&&!/cancel|recus|expir|estorn/i.test(e.status||"")});
-  if($("#uniq").checked){var seen={};l=l.filter(function(e){var k=dg(e.tel).slice(-11);if(seen[k])return false;seen[k]=1;return true})}
+  var l=(mode==="s"?IG:entries).filter(function(e){return !S.removed[e.id]&&!/cancel|recus|expir|estorn/i.test(e.status||"")});
+  if(mode==="c"&&$("#uniq").checked){var seen={};l=l.filter(function(e){var k=dg(e.tel).slice(-11);if(seen[k])return false;seen[k]=1;return true})}
   return l}
 function isWinner(e){return S.winners.some(function(w){return dg(w.tel).slice(-11)===dg(e.tel).slice(-11)&&w.nome===e.nome})}
 function pickPool(){var v=visible();return $("#norep").checked?v.filter(function(e){return !isWinner(e)}):v}
@@ -172,22 +175,22 @@ function render(){
     var li=document.createElement("li");if(isWinner(e))li.className="w";
     var a=document.createElement("span");a.className="i";a.textContent="#"+(i+1);
     var t=document.createElement("div");t.className="t";var b=document.createElement("b");b.textContent=e.nome+(isWinner(e)?" (ganhou)":"");
-    var s=document.createElement("span");s.textContent=fmt(e.tel)+(e.status?" · "+e.status:"");t.appendChild(b);t.appendChild(s);
+    var s=document.createElement("span");s.textContent=(mode==="s"?"Seguidor":fmt(e.tel)+(e.status?" · "+e.status:""));t.appendChild(b);t.appendChild(s);
     var x=document.createElement("button");x.type="button";x.className="x";x.setAttribute("aria-label","Remover "+e.nome);x.textContent="\u00d7";
     x.onclick=function(){S.removed[e.id]=1;save();render()};
     li.appendChild(a);li.appendChild(t);li.appendChild(x);ul.appendChild(li)});
   ul.hidden=!v.length;$("#empty").hidden=!!v.length;$("#draw").disabled=busy||!pickPool().length;
-  var h=$("#hist");h.innerHTML="";S.winners.forEach(function(w){var li=document.createElement("li");li.textContent=S.live?mName(w.nome)+" · "+mTel(w.tel):w.nome+" · "+fmt(w.tel);h.appendChild(li)});
-  h.hidden=!S.winners.length;$("#clrw").hidden=!S.winners.length}
+  var h=$("#hist");h.innerHTML="";var ws=S.winners.filter(function(w){return (w.nome.charAt(0)==="@")===(mode==="s")});ws.forEach(function(w){var li=document.createElement("li");li.textContent=mode==="s"?w.nome:S.live?mName(w.nome)+" · "+mTel(w.tel):w.nome+" · "+fmt(w.tel);h.appendChild(li)});
+  h.hidden=!ws.length;$("#clrw").hidden=!ws.length}
 
 /* bilhete */
 function one(t){var r=$("#reel");r.style.transition="none";r.style.transform="";r.innerHTML="";var d=document.createElement("div");d.className="row1";d.textContent=t;r.appendChild(d)}
 function showWin(){
-  if(!last)return;var full=!S.live||revealed;
+  if(!last)return;var ig=mode==="s",full=ig||!S.live||revealed;
   $("#stg").className="ticket win";$("#sl").textContent="Ganhador(a) do sorteio";
-  one(full?last.nome:mName(last.nome));$("#ph").textContent=full?fmt(last.tel):mTel(last.tel);
+  one(full?last.nome:mName(last.nome));$("#ph").textContent=ig?"Seguidor da loja":full?fmt(last.tel):mTel(last.tel);
   $("#reveal").hidden=full;var a=$("#wa");a.hidden=!full;
-  if(full){var d=dg(last.tel);if(d.length<=11)d="55"+d;a.href="https://wa.me/"+d+"?text="+encodeURIComponent(["Parab\u00e9ns, "+last.nome.split(" ")[0]+"! \ud83c\udf89","","Voc\u00ea ganhou o sorteio da A\u00e7a\u00ed e Cia Antares! \ud83d\udc9c","","Obrigado por pedir com a gente e participar.","","Para combinar o seu pr\u00eamio, \u00e9 s\u00f3 responder esta mensagem e me dizer o melhor dia e hor\u00e1rio para voc\u00ea. Se for retirar na loja, avise tamb\u00e9m.","","Qualquer d\u00favida, \u00e9 s\u00f3 chamar por aqui.","","A\u00e7a\u00ed e Cia Antares"].join("\n"))}}
+  if(ig){a.href="https://www.instagram.com/"+last.nome.slice(1);a.textContent="Ver perfil"}else if(full){a.textContent="Chamar no WhatsApp";var d=dg(last.tel);if(d.length<=11)d="55"+d;a.href="https://wa.me/"+d+"?text="+encodeURIComponent(["Parab\u00e9ns, "+last.nome.split(" ")[0]+"! \ud83c\udf89","","Voc\u00ea ganhou o sorteio da A\u00e7a\u00ed e Cia Antares! \ud83d\udc9c","","Obrigado por pedir com a gente e participar.","","Para combinar o seu pr\u00eamio, \u00e9 s\u00f3 responder esta mensagem e me dizer o melhor dia e hor\u00e1rio para voc\u00ea. Se for retirar na loja, avise tamb\u00e9m.","","Qualquer d\u00favida, \u00e9 s\u00f3 chamar por aqui.","","A\u00e7a\u00ed e Cia Antares"].join("\n"))}}
 function idle(){$("#stg").className="ticket";$("#sl").textContent="Pronto para sortear";one("\u2014");$("#ph").textContent="";$("#reveal").hidden=true;$("#wa").hidden=true}
 
 async function draw(){
@@ -196,7 +199,7 @@ async function draw(){
   var win=pool[rnd(pool.length)],slow=matchMedia("(prefers-reduced-motion: reduce)").matches,tk=$("#stg"),reel=$("#reel");
   tk.className="ticket";$("#ph").textContent="";one("\u2014");
   if(!slow){$("#sl").textContent="Prepare-se";var cd=$("#cd");cd.classList.add("on");
-    for(var n=3;n>=1;n--){var b=cd.querySelector("b");b.textContent=n;b.style.animation="none";void b.offsetWidth;b.style.animation="";await sleep(1000)}
+    for(var n=5;n>=1;n--){var b=cd.querySelector("b");b.textContent=n;b.style.animation="none";void b.offsetWidth;b.style.animation="";await sleep(1000)}
     cd.classList.remove("on")}
   $("#sl").textContent="Sorteando";var N=slow?12:52,i,d;
   reel.innerHTML="";
@@ -240,6 +243,8 @@ $("#live").addEventListener("change",function(){S.live=this.checked;revealed=fal
 $("#reveal").onclick=function(){revealed=true;showWin()};
 $("#clrw").onclick=function(){S.winners=[];last=null;revealed=false;save();if(!busy)idle();render()};
 $("#draw").onclick=draw;
+function tab(m){if(busy)return;mode=m;last=null;revealed=false;idle();$("#tc").className="btn sm"+(m==="c"?"":" o");$("#ts").className="btn sm"+(m==="s"?"":" o");$("#uniq").parentNode.style.display=m==="s"?"none":"";render()}
+$("#tc").onclick=function(){tab("c")};$("#ts").onclick=function(){tab("s")};
 (function(){var u=$("#lg1").src;$("#lg2").src=u;var l=document.createElement("link");l.rel="icon";l.href=u;document.head.appendChild(l)})();
 load();render();if(PW)start();
 })();
