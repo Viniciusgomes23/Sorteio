@@ -200,7 +200,9 @@ async function draw(){
     cd.classList.remove("on")}
   $("#sl").textContent="Sorteando";var N=slow?12:52,i,d;
   reel.innerHTML="";
-  for(i=0;i<N+3;i++){d=document.createElement("div");d.className="row1"+(i===N?" w":"");d.textContent=dn(i===N?win:pool[rnd(pool.length)]);reel.appendChild(d)}
+  var todos=pool.map(dn).filter(function(n,k,l){return l.indexOf(n)===k}),nomes=[];nomes[N]=dn(win);
+  for(i=0;i<N+3;i++){if(i===N)continue;var op=todos.filter(function(n){return n!==nomes[i-1]&&!(i===N-1&&n===nomes[N])});nomes[i]=op.length?op[rnd(op.length)]:todos[0]}
+  for(i=0;i<N+3;i++){d=document.createElement("div");d.className="row1"+(i===N?" w":"");d.textContent=nomes[i];reel.appendChild(d)}
   reel.style.transition="none";reel.style.transform="translateY(0)";void reel.offsetHeight;
   var rh=reel.firstChild.offsetHeight,dur=slow?1.5:9;
   reel.style.transition="transform "+dur+"s cubic-bezier(.12,.6,.1,1)";reel.style.transform="translateY("+(-(N-1)*rh)+"px)";
